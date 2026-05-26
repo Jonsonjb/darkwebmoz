@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-base: #050505;
+    --bg-window: rgba(10, 10, 10, 0.95);
+    --bg-header: #0e0e0e;
+    --text-main: #00ff41;
+    --text-muted: #008f11;
+    --border-color: #00ff41;
+    --accent-color: #00ff41;
+    --alert-color: #ff3333;
+    --glow-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+    --font-mono: 'Fira Code', 'Share Tech Mono', monospace;
+  }
+
+  [data-theme="1982"] {
+    --bg-base: #020202;
+    --bg-window: rgba(5, 5, 5, 0.98);
+    --bg-header: #111;
+    --text-main: #ffb000;
+    --text-muted: #a67300;
+    --border-color: #ffb000;
+    --accent-color: #ffb000;
+    --alert-color: #ff4500;
+    --glow-shadow: 0 0 10px rgba(255, 176, 0, 0.5);
+    --font-mono: 'VT323', 'Courier Prime', monospace;
+  }
+
+  [data-theme="2088"] {
+    --bg-base: #08000f;
+    --bg-window: rgba(15, 0, 26, 0.92);
+    --bg-header: #20003b;
+    --text-main: #ff0055;
+    --text-muted: #b300ff;
+    --border-color: #ff0055;
+    --accent-color: #00ffff;
+    --alert-color: #ffcc00;
+    --glow-shadow: 0 0 12px rgba(255, 0, 85, 0.6);
+    --font-mono: 'Share Tech Mono', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: var(--font-mono);
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    overflow: hidden;
+    user-select: none;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-main);
+}
+
+/* CRT Scanline overlay */
+.crt-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(18, 18, 18, 0) 50%, rgba(0, 0, 0, 0.4) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Screen flicker / slight hum */
+@keyframes flicker {
+  0% { opacity: 0.98; }
+  10% { opacity: 1; }
+  50% { opacity: 0.97; }
+  80% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+.crt-screen {
+  animation: flicker 0.15s infinite;
+}
+
+/* Glitch animation */
+@keyframes glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 2px) }
+  40% { transform: translate(-2px, -2px) }
+  60% { transform: translate(2px, 2px) }
+  80% { transform: translate(2px, -2px) }
+  100% { transform: translate(0) }
+}
+
+.glitch-effect {
+  animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+}
+
+/* Neon Glow utility */
+.neon-glow {
+  text-shadow: var(--glow-shadow);
+}
+
+.neon-border {
+  box-shadow: var(--glow-shadow);
+}
+
+/* Glitch progress bar */
+@keyframes loadingGlitch {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glitch-bar {
+  background: linear-gradient(90deg, var(--text-main) 0%, var(--bg-base) 25%, var(--text-main) 50%, var(--alert-color) 75%, var(--text-main) 100%);
+  background-size: 200% 100%;
+  animation: loadingGlitch 1.5s infinite linear;
+}
