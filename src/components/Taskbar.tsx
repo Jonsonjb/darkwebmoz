@@ -38,7 +38,10 @@ import {
   Bot,
   Database,
   Activity,
-  UserCheck
+  UserCheck,
+  Brain,
+  Network,
+  Key
 } from 'lucide-react';
 
 interface TaskbarProps {
@@ -112,6 +115,14 @@ export const Taskbar: React.FC<TaskbarProps> = ({
       case 'winidgen': return <UserCheck size={14} className="text-[#00ffff]" />;
       case 'wincrypto': return <Briefcase size={14} className="text-[#ffcc00]" />;
       case 'winiam': return <ShieldCheck size={14} className="text-[#00ff88]" />;
+      case 'winbrowser': return <Globe size={14} className="text-[#00ffcc]" />;
+      case 'winsandbox': return <Smartphone size={14} className="text-[#00ff88]" />;
+      case 'windatabase': return <Database size={14} className="text-[#00ff88]" />;
+      case 'winai': return <Brain size={14} className="text-[#ff00ff]" />;
+      case 'winrouters': return <Network size={14} className="text-[#00ff88]" />;
+      case 'wincryptorsa': return <Key size={14} className="text-[#00ff88]" />;
+      case 'wincluster': return <Server size={14} className="text-[#00ff88]" />;
+      case 'winram': return <Cpu size={14} className="text-[#00ff88]" />;
       case 'wayback': return <History size={14} className="text-[#8800ff]" />;
     }
   };

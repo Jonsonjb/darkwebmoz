@@ -30,7 +30,7 @@ export const WinPhish: React.FC<WinPhishProps> = ({
   const scenarios: PhishScenario[] = [
     {
       id: 'phish_1',
-      sender: '+258 84 111 2233',
+      sender: '+258 84*** 22***',
       content: 'Confirmado. Voce recebeu 5,000 MT de Joao Silva na sua conta M-Pesa. O seu novo saldo e confidencial.',
       time: '14:02',
       isReal: false,
@@ -49,7 +49,7 @@ export const WinPhish: React.FC<WinPhishProps> = ({
     {
       id: 'phish_3',
       sender: 'MPESA_ALERTA',
-      content: 'A sua conta M-Pesa foi bloqueada por motivos de segurança! Ligue urgente para o 845550011 para fornecer o seu PIN e desbloquear.',
+      content: 'A sua conta M-Pesa foi bloqueada por motivos de segurança! Ligue urgente para o 845***011 para fornecer o seu PIN e desbloquear.',
       time: '09:30',
       isReal: false,
       explanation: 'As operadoras nunca solicitam o seu PIN de 4 dígitos por telefone ou SMS. O PIN é pessoal e intransmissível. Trata-se de uma tentativa clássica de engenharia social.',

@@ -44,7 +44,15 @@ export type AppId =
   | 'winhardware'
   | 'winnetworks'
   | 'winassembly'
-  | 'winweather';
+  | 'winweather'
+  | 'winbrowser'
+  | 'winsandbox'
+  | 'windatabase'
+  | 'winai'
+  | 'winrouters'
+  | 'wincryptorsa'
+  | 'wincluster'
+  | 'winram';
 
 export interface AppWindow {
   id: AppId;

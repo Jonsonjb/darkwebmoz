@@ -59,10 +59,20 @@ import { WinNetworks } from './components/apps/WinNetworks';
 import { WinAssembly } from './components/apps/WinAssembly';
 import { WinWeather } from './components/apps/WinWeather';
 
+import { WinBrowser } from './components/apps/WinBrowser';
+import { WinSandbox } from './components/apps/WinSandbox';
+import { WinDatabase } from './components/apps/WinDatabase';
+import { WinAi } from './components/apps/WinAi';
+import { WinRouters } from './components/apps/WinRouters';
+import { WinCryptoRsa } from './components/apps/WinCryptoRsa';
+import { WinCluster } from './components/apps/WinCluster';
+import { WinRam } from './components/apps/WinRam';
+
 import { MozambiqueMapBg } from './components/MozambiqueMapBg';
 import { WelcomeAlert } from './components/WelcomeAlert';
 import { MatrixSidebar } from './components/MatrixSidebar';
 import { NotifyOverlay } from './components/NotifyOverlay';
+import { CyberThreatFeed } from './components/CyberThreatFeed';
 import { notify, customConfirm } from './utils/notify';
 
 // Icons
@@ -104,7 +114,10 @@ import {
   Sliders,
   FlaskConical,
   Thermometer,
-  CloudRain
+  CloudRain,
+  Brain,
+  Network,
+  Key
 } from 'lucide-react';
 
 export default function App() {
@@ -224,6 +237,14 @@ export default function App() {
     winnetworks: { id: 'winnetworks', title: 'Simulador_Redes_Pings', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 220, defaultY: 60, defaultWidth: 500, defaultHeight: 420 },
     winassembly: { id: 'winassembly', title: 'Compilador_Assembly', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 240, defaultY: 50, defaultWidth: 640, defaultHeight: 440 },
     winweather: { id: 'winweather', title: 'Clima_Espacial_INCM', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 260, defaultY: 70, defaultWidth: 460, defaultHeight: 410 },
+    winbrowser: { id: 'winbrowser', title: 'Navegador_Integrado', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 40, defaultY: 40, defaultWidth: 620, defaultHeight: 440 },
+    winsandbox: { id: 'winsandbox', title: 'Instalador_Sandbox', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 80, defaultY: 60, defaultWidth: 540, defaultHeight: 420 },
+    windatabase: { id: 'windatabase', title: 'SGBD_SQL_Engine', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 100, defaultY: 80, defaultWidth: 600, defaultHeight: 430 },
+    winai: { id: 'winai', title: 'Redes_Neuronais_IA', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 130, defaultY: 50, defaultWidth: 640, defaultHeight: 460, isLocked: true, bribeCost: 3500 },
+    winrouters: { id: 'winrouters', title: 'Roteamento_Dijkstra', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 160, defaultY: 90, defaultWidth: 580, defaultHeight: 440, isLocked: true, bribeCost: 2800 },
+    wincryptorsa: { id: 'wincryptorsa', title: 'Criptografia_RSA', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 190, defaultY: 70, defaultWidth: 560, defaultHeight: 410 },
+    wincluster: { id: 'wincluster', title: 'Load_Balancer_Nginx', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 210, defaultY: 60, defaultWidth: 500, defaultHeight: 450, isLocked: true, bribeCost: 4500 },
+    winram: { id: 'winram', title: 'Gestor_RAM_FIFO', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 230, defaultY: 100, defaultWidth: 480, defaultHeight: 400 },
     wayback: { id: 'wayback', title: 'The_Wayback_Engine', isOpen: false, isMinimized: false, zIndex: 0, defaultX: 290, defaultY: 110, defaultWidth: 460, defaultHeight: 330 },
   });
 
@@ -500,6 +521,9 @@ export default function App() {
   return (
     <div className="w-screen h-screen overflow-hidden relative bg-[var(--bg-base)] select-none crt-screen">
       
+      {/* Real-time Cyber Threat Intelligence Ticker */}
+      <CyberThreatFeed />
+
       {/* Global Scanline Overlay */}
       <div className="crt-overlay" />
 
@@ -1562,7 +1586,170 @@ export default function App() {
         <WinWeather />
       </Window>
 
-      {/* 46. Wayback Engine */}
+      {/* 46. Mini-Navegador Funcional (NEW) */}
+      <Window
+        id="winbrowser"
+        title={windows.winbrowser.title}
+        icon={<Globe size={14} className="text-[#00ffcc]" />}
+        defaultX={windows.winbrowser.defaultX}
+        defaultY={windows.winbrowser.defaultY}
+        defaultWidth={windows.winbrowser.defaultWidth}
+        defaultHeight={windows.winbrowser.defaultHeight}
+        isOpen={windows.winbrowser.isOpen}
+        isMinimized={windows.winbrowser.isMinimized}
+        zIndex={windows.winbrowser.zIndex}
+        onClose={() => closeWindow('winbrowser')}
+        onMinimize={() => toggleMinimizeWindow('winbrowser')}
+        onFocus={() => focusWindow('winbrowser')}
+        headerClassName="bg-[#37474f]"
+      >
+        <WinBrowser />
+      </Window>
+
+      {/* 47. Instalador Sandbox (NEW) */}
+      <Window
+        id="winsandbox"
+        title={windows.winsandbox.title}
+        icon={<Smartphone size={14} className="text-[#00ff88]" />}
+        defaultX={windows.winsandbox.defaultX}
+        defaultY={windows.winsandbox.defaultY}
+        defaultWidth={windows.winsandbox.defaultWidth}
+        defaultHeight={windows.winsandbox.defaultHeight}
+        isOpen={windows.winsandbox.isOpen}
+        isMinimized={windows.winsandbox.isMinimized}
+        zIndex={windows.winsandbox.zIndex}
+        onClose={() => closeWindow('winsandbox')}
+        onMinimize={() => toggleMinimizeWindow('winsandbox')}
+        onFocus={() => focusWindow('winsandbox')}
+        headerClassName="bg-[#020502]"
+      >
+        <WinSandbox
+          setMeticais={setMeticais}
+          addAchievement={addAchievement}
+        />
+      </Window>
+
+      {/* 48. Interpretador SQL (NEW) */}
+      <Window
+        id="windatabase"
+        title={windows.windatabase.title}
+        icon={<Database size={14} className="text-[#00ff88]" />}
+        defaultX={windows.windatabase.defaultX}
+        defaultY={windows.windatabase.defaultY}
+        defaultWidth={windows.windatabase.defaultWidth}
+        defaultHeight={windows.windatabase.defaultHeight}
+        isOpen={windows.windatabase.isOpen}
+        isMinimized={windows.windatabase.isMinimized}
+        zIndex={windows.windatabase.zIndex}
+        onClose={() => closeWindow('windatabase')}
+        onMinimize={() => toggleMinimizeWindow('windatabase')}
+        onFocus={() => focusWindow('windatabase')}
+        headerClassName="bg-[#001a0e]"
+      >
+        <WinDatabase />
+      </Window>
+
+      {/* 49. Redes Neuronais IA (NEW) */}
+      <Window
+        id="winai"
+        title={windows.winai.title}
+        icon={<Brain size={14} className="text-[#ff00ff]" />}
+        defaultX={windows.winai.defaultX}
+        defaultY={windows.winai.defaultY}
+        defaultWidth={windows.winai.defaultWidth}
+        defaultHeight={windows.winai.defaultHeight}
+        isOpen={windows.winai.isOpen}
+        isMinimized={windows.winai.isMinimized}
+        zIndex={windows.winai.zIndex}
+        onClose={() => closeWindow('winai')}
+        onMinimize={() => toggleMinimizeWindow('winai')}
+        onFocus={() => focusWindow('winai')}
+        headerClassName="bg-[#1a001a]"
+      >
+        <WinAi />
+      </Window>
+
+      {/* 50. Roteamento Dijkstra (NEW) */}
+      <Window
+        id="winrouters"
+        title={windows.winrouters.title}
+        icon={<Network size={14} className="text-[#00ff88]" />}
+        defaultX={windows.winrouters.defaultX}
+        defaultY={windows.winrouters.defaultY}
+        defaultWidth={windows.winrouters.defaultWidth}
+        defaultHeight={windows.winrouters.defaultHeight}
+        isOpen={windows.winrouters.isOpen}
+        isMinimized={windows.winrouters.isMinimized}
+        zIndex={windows.winrouters.zIndex}
+        onClose={() => closeWindow('winrouters')}
+        onMinimize={() => toggleMinimizeWindow('winrouters')}
+        onFocus={() => focusWindow('winrouters')}
+        headerClassName="bg-[#020502]"
+      >
+        <WinRouters />
+      </Window>
+
+      {/* 51. Criptografia RSA (NEW) */}
+      <Window
+        id="wincryptorsa"
+        title={windows.wincryptorsa.title}
+        icon={<Key size={14} className="text-[#00ff88]" />}
+        defaultX={windows.wincryptorsa.defaultX}
+        defaultY={windows.wincryptorsa.defaultY}
+        defaultWidth={windows.wincryptorsa.defaultWidth}
+        defaultHeight={windows.wincryptorsa.defaultHeight}
+        isOpen={windows.wincryptorsa.isOpen}
+        isMinimized={windows.wincryptorsa.isMinimized}
+        zIndex={windows.wincryptorsa.zIndex}
+        onClose={() => closeWindow('wincryptorsa')}
+        onMinimize={() => toggleMinimizeWindow('wincryptorsa')}
+        onFocus={() => focusWindow('wincryptorsa')}
+        headerClassName="bg-[#001a0e]"
+      >
+        <WinCryptoRsa />
+      </Window>
+
+      {/* 52. Load Balancer Nginx (NEW) */}
+      <Window
+        id="wincluster"
+        title={windows.wincluster.title}
+        icon={<Server size={14} className="text-[#00ff88]" />}
+        defaultX={windows.wincluster.defaultX}
+        defaultY={windows.wincluster.defaultY}
+        defaultWidth={windows.wincluster.defaultWidth}
+        defaultHeight={windows.wincluster.defaultHeight}
+        isOpen={windows.wincluster.isOpen}
+        isMinimized={windows.wincluster.isMinimized}
+        zIndex={windows.wincluster.zIndex}
+        onClose={() => closeWindow('wincluster')}
+        onMinimize={() => toggleMinimizeWindow('wincluster')}
+        onFocus={() => focusWindow('wincluster')}
+        headerClassName="bg-[#001a0e]"
+      >
+        <WinCluster />
+      </Window>
+
+      {/* 53. Gestor RAM FIFO (NEW) */}
+      <Window
+        id="winram"
+        title={windows.winram.title}
+        icon={<Cpu size={14} className="text-[#00ff88]" />}
+        defaultX={windows.winram.defaultX}
+        defaultY={windows.winram.defaultY}
+        defaultWidth={windows.winram.defaultWidth}
+        defaultHeight={windows.winram.defaultHeight}
+        isOpen={windows.winram.isOpen}
+        isMinimized={windows.winram.isMinimized}
+        zIndex={windows.winram.zIndex}
+        onClose={() => closeWindow('winram')}
+        onMinimize={() => toggleMinimizeWindow('winram')}
+        onFocus={() => focusWindow('winram')}
+        headerClassName="bg-[#020502]"
+      >
+        <WinRam />
+      </Window>
+
+      {/* 54. Wayback Engine */}
       <Window
         id="wayback"
         title={windows.wayback.title}

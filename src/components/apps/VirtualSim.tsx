@@ -59,10 +59,9 @@ export const VirtualSim: React.FC<VirtualSimProps> = ({
     if (selectedOperator === 'Mcel / Tmcel') prefix = '82';
     else if (selectedOperator === 'Movitel 4G') prefix = '85';
 
-    // Gerar número satírico e censurado/limpo
-    const randomPart1 = Math.floor(100 + Math.random() * 900);
-    const randomPart2 = Math.floor(1000 + Math.random() * 9000);
-    const fakeNumber = `+258 ${prefix} ${randomPart1} ${randomPart2}`;
+    // Gerar número satírico e censurado/limpo com ofuscação extrema
+    const randomPart1 = Math.floor(10 + Math.random() * 90);
+    const fakeNumber = `+258 ${prefix}*** ${randomPart1}***`;
 
     const newSim: SimAccount = {
       id: `sim_${Date.now()}`,

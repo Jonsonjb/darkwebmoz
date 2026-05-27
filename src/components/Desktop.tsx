@@ -39,7 +39,10 @@ import {
   Sliders,
   FlaskConical,
   Thermometer,
-  CloudRain
+  CloudRain,
+  Brain,
+  Network,
+  Key
 } from 'lucide-react';
 
 interface DesktopProps {
@@ -356,6 +359,62 @@ export const Desktop: React.FC<DesktopProps> = ({ windows, openWindow }) => {
       icon: <CloudRain size={28} />, 
       colorClass: 'text-[#00ffff]',
       customTag: 'INCM_SAT'
+    },
+    { 
+      id: 'winbrowser', 
+      title: 'Navegador_Web', 
+      icon: <Globe size={28} />, 
+      colorClass: 'text-[#00ffcc]',
+      customTag: 'IFRAME'
+    },
+    { 
+      id: 'winsandbox', 
+      title: 'Sandbox_Móvel', 
+      icon: <Smartphone size={28} />, 
+      colorClass: 'text-[#00ff88]',
+      customTag: 'APK_IPA'
+    },
+    { 
+      id: 'windatabase', 
+      title: 'SGBD_SQL_RAM', 
+      icon: <Database size={28} />, 
+      colorClass: 'text-[#00ff88]',
+      customTag: 'IN_MEM'
+    },
+    { 
+      id: 'winai', 
+      title: 'Redes_Neuronais', 
+      icon: <Brain size={28} />, 
+      colorClass: 'text-[#ff00ff]',
+      customTag: 'AI_PERC'
+    },
+    { 
+      id: 'winrouters', 
+      title: 'Roteadores_OSPF', 
+      icon: <Network size={28} />, 
+      colorClass: 'text-[#00ff88]',
+      customTag: 'DIJKSTRA'
+    },
+    { 
+      id: 'wincryptorsa', 
+      title: 'Cifrador_RSA', 
+      icon: <Key size={28} />, 
+      colorClass: 'text-[#00ff88]',
+      customTag: 'ASYM_KEY'
+    },
+    { 
+      id: 'wincluster', 
+      title: 'Nginx_Cluster', 
+      icon: <Server size={28} />, 
+      colorClass: 'text-[#00ff88]',
+      customTag: 'ROUND_RB'
+    },
+    { 
+      id: 'winram', 
+      title: 'Memória_FIFO', 
+      icon: <Cpu size={28} />, 
+      colorClass: 'text-[#00ff88]',
+      customTag: 'PAGING'
     },
     { 
       id: 'wayback', 

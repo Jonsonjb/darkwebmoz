@@ -216,18 +216,23 @@ export const DarkWebMoz: React.FC<DarkWebMozProps> = ({
           <div className="flex-1 flex flex-col p-3 overflow-y-auto">
             
             {/* Entry Banner */}
-            <div className="border border-[var(--border-color)]/40 p-3 bg-[#050505] mb-3 flex flex-col gap-1">
+            <div className="border border-[var(--border-color)]/40 p-3 bg-[#050505] mb-3 flex flex-col gap-1.5">
               <div className="flex items-center gap-2">
                 <div className="p-1 bg-[#00ff88]/10 border border-[#00ff88] text-[#00ff88]">
                   <Globe size={18} />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-[#00ff88] tracking-widest">DarkWeBMoz // O Diretório Profundo</div>
-                  <div className="text-[9px] text-[var(--text-muted)]">Navegador Clandestino de Serviços Ocultos (35+ Nós Ativos)</div>
+                  <div className="text-xs font-bold text-[#00ff88] tracking-widest">DarkWeBMoz // A Porta de Entrada Pública</div>
+                  <div className="text-[9px] text-[var(--text-muted)]">Tecnologia Onion Route // Roteamento em Camadas (35+ Nós Ativos)</div>
                 </div>
               </div>
-              <div className="text-[10px] text-[var(--text-muted)] mt-1 leading-relaxed">
-                Bem-vindo à camada não indexada da Matrix Moçambicana. O tráfego é roteado de forma descentralizada via operadoras locais e cabos submarinos. Explore os diretórios abaixo para adquirir *exploits*, evadir taxas de mobile money e invadir o mapa de guerra cibernética.
+              <div className="text-[10px] text-[var(--text-muted)] leading-relaxed space-y-1.5 border-l-2 border-[#00ff88] pl-2 py-0.5">
+                <p>
+                  Para entrar na dark web, você precisa de um navegador feito para o trabalho, e o melhor do ramo é o <strong>Tor</strong>. O Tor é um navegador projetado para maior segurança e privacidade. Ele bloqueia rastreadores, impede a impressão digital do usuário e redireciona o tráfego entre vários nós, colocando várias camadas de ofuscação entre você e a web, como as camadas de uma cebola.
+                </p>
+                <p className="text-gray-400">
+                  Ter um lugar na internet privado e anônimo naturalmente incentiva certas atividades ilícitas: ferramentas de invasão, armas e *exploits* são comercializados. No entanto, existem muitas atividades legais e legítimas que exigem privacidade. A dark web é usada por <strong>jornalistas, denunciantes e ativistas políticos</strong> que precisam das proteções que ela oferece.
+                </p>
               </div>
             </div>
 

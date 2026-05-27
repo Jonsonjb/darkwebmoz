@@ -37,7 +37,10 @@ import {
   Bot,
   Database,
   Activity,
-  ShieldCheck
+  ShieldCheck,
+  Brain,
+  Network,
+  Key
 } from 'lucide-react';
 
 interface StartMenuProps {
@@ -310,6 +313,62 @@ export const StartMenu: React.FC<StartMenuProps> = ({
       title: 'IAM_Identidades_Permissões', 
       desc: 'Gestão de Funções e Destrancamento por Tokens', 
       icon: <ShieldCheck size={16} />, 
+      color: 'text-[#00ff88]' 
+    },
+    { 
+      id: 'winbrowser', 
+      title: 'Navegador_Integrado', 
+      desc: 'Navegador Web Funcional com iFrames Seguros', 
+      icon: <Globe size={16} />, 
+      color: 'text-[#00ffcc]' 
+    },
+    { 
+      id: 'winsandbox', 
+      title: 'Instalador_Sandbox', 
+      desc: 'Instalação de Apps via Arrastar e Largar (.apk/.ipa)', 
+      icon: <Smartphone size={16} />, 
+      color: 'text-[#00ff88]' 
+    },
+    { 
+      id: 'windatabase', 
+      title: 'SGBD_SQL_Engine', 
+      desc: 'SGBD em Memória com Comandos CREATE, INSERT e SELECT', 
+      icon: <Database size={16} />, 
+      color: 'text-[#00ff88]' 
+    },
+    { 
+      id: 'winai', 
+      title: 'Redes_Neuronais_IA', 
+      desc: 'Ajuste de Perceptron Simples para Detetar Fraudes', 
+      icon: <Brain size={16} />, 
+      color: 'text-[#ff00ff]' 
+    },
+    { 
+      id: 'winrouters', 
+      title: 'Roteamento_Dijkstra', 
+      desc: 'Cálculo Dijkstra do Caminho Mais Curto em Fibras', 
+      icon: <Network size={16} />, 
+      color: 'text-[#00ff88]' 
+    },
+    { 
+      id: 'wincryptorsa', 
+      title: 'Criptografia_RSA', 
+      desc: 'Cifragem Assimétrica de Dados com Pares de Chaves', 
+      icon: <Key size={16} />, 
+      color: 'text-[#00ff88]' 
+    },
+    { 
+      id: 'wincluster', 
+      title: 'Load_Balancer_Nginx', 
+      desc: 'Balanceamento Round Robin Ponderado em Servidores', 
+      icon: <Server size={16} />, 
+      color: 'text-[#00ff88]' 
+    },
+    { 
+      id: 'winram', 
+      title: 'Gestor_RAM_FIFO', 
+      desc: 'Paginação e Substituição de Frames Virtuais via FIFO', 
+      icon: <Cpu size={16} />, 
       color: 'text-[#00ff88]' 
     },
     { 

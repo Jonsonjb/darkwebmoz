@@ -66,6 +66,8 @@ export const Terminal: React.FC<TerminalProps> = ({ meticais, setMeticais, addAc
           { type: 'output', text: 'COMANDOS SUBVERSIVOS DISPONÍVEIS:' },
           { type: 'output', text: '  help       - Mostra este manual de salvação' },
           { type: 'output', text: '  clear      - Limpa o rastro visual do terminal' },
+          { type: 'output', text: '  ifconfig   - Mostra a configuração de interface IP simulada da rede local' },
+          { type: 'output', text: '  nmap       - Simula um varrimento de portas abertas num servidor vulnerável' },
           { type: 'output', text: '  status     - Diagnóstico de túneis e cabos submarinos (Seacom/EASSy)' },
           { type: 'output', text: '  vpn        - Injeta ofuscação com aroma de especiarias no tráfego' },
           { type: 'output', text: '  operadoras - Relatório de estrangulamento (Mcel, Vodacom, Movitel, Starlink)' },
@@ -93,6 +95,39 @@ export const Terminal: React.FC<TerminalProps> = ({ meticais, setMeticais, addAc
           { type: 'output', text: '● NÓ_BEIRA:  ATIVO   | Rota: Conexão via Starlink montada no teto do chapa' },
           { type: 'error', text: '● NÓ_NAMPULA: INTERMITENTE | Causa: Roubo de cabos para derreter cobre' },
           { type: 'output', text: '● CRIPTOGRAFIA: DeepMetical-MatapaCrypt-512 (Impenetrável)' },
+        ]);
+        break;
+
+      case 'ifconfig':
+        playSound('click');
+        setHistory((prev) => [
+          ...prev,
+          { type: 'output', text: 'eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500' },
+          { type: 'output', text: '        inet 10.12.0.45  netmask 255.255.255.0  broadcast 10.12.0.255' },
+          { type: 'output', text: '        inet6 fe80::a00:27ff:fe1e:8329  prefixlen 64  scopeid 0x20<link>' },
+          { type: 'output', text: '        ether 00:a0:27:1e:83:29  txqueuelen 1000  (Ethernet)' },
+          { type: 'success', text: '        [ VÍNCULO CORPORATIVO ]: Rede Interna da EDM (Matola Subestação)' },
+          { type: 'output', text: '' },
+          { type: 'output', text: 'lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536' },
+          { type: 'output', text: '        inet 127.0.0.1  netmask 255.0.0.0' },
+          { type: 'success', text: '        [ VÍNCULO CORPORATIVO ]: Gateway Local da Rede SIMO' }
+        ]);
+        break;
+
+      case 'nmap':
+        playSound('boot');
+        setHistory((prev) => [
+          ...prev,
+          { type: 'output', text: 'Iniciando Nmap 7.93 ( https://nmap.org ) contra 192.168.1.99 (Servidor Vulnerável)...' },
+          { type: 'output', text: 'Descobrindo portas abertas via sondagem SYN stealth...' },
+          { type: 'success', text: 'PORT     STATE SERVICE' },
+          { type: 'success', text: '21/tcp   open  ftp' },
+          { type: 'success', text: '22/tcp   open  ssh' },
+          { type: 'success', text: '23/tcp   open  telnet (Inseguro - Senha em texto puro)' },
+          { type: 'success', text: '80/tcp   open  http' },
+          { type: 'success', text: '445/tcp  open  microsoft-ds' },
+          { type: 'error', text: '3389/tcp open  ms-wbt-server (Vulnerável ao exploit MS17-010 BlueKeep)' },
+          { type: 'output', text: 'Nmap done: 1 IP address (1 host up) scanned in 1.42 seconds' }
         ]);
         break;
 
